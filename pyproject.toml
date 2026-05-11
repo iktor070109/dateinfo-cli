@@ -1,0 +1,10 @@
+[project]
+name = "dateinfo-cli"
+version = "0.1.0"
+description = "Report weekday and ISO week information for a range of dates."
+authors = [{ name = "M. Kobayashi" }]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+dateinfo = "dateinfo.cli:main"
