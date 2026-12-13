@@ -75,3 +75,14 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(summary["iso_weeks"], ["2024-W09", "2024-W10"])
         self.assertEqual(summary["start"], "2024-02-29")
         self.assertEqual(summary["end"], "2024-03-06")
+
+
+class SummaryEdgeTest(unittest.TestCase):
+    def test_full_week_has_two_weekend_days(self):
+        summary = summarize(build_report(date(2024, 3, 4), 7))
+        self.assertEqual(summary["weekend_days"], 2)
+
+    def test_single_day_summary(self):
+        summary = summarize(build_report(date(2024, 2, 29), 1))
+        self.assertEqual(summary["iso_weeks"], ["2024-W09"])
+        self.assertEqual(summary["start"], summary["end"])
